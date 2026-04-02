@@ -1,0 +1,300 @@
+/* ─── VARIABLES ─── */
+:root {
+    --bg:           #111827;
+    --surface:      #1f2937;
+    --text:         #f9fafb;
+    --muted:        #9ca3af;
+    --primary:      #6b7280;
+    --primary-hover:#4b5563;
+    --accent:       #22c55e;
+    --accent-hover: #16a34a;
+    --border:       #374151;
+}
+
+/* ─── RESET ─── */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+}
+
+/* ─── LAYOUT ─── */
+.page-wrap {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 100vh;
+    display: flex;
+    align-items: stretch;
+}
+
+/* ─── LEFT PANEL ─── */
+.left-panel {
+    flex: 0 0 340px;
+    border-right: 1px solid var(--border);
+    padding: 64px 48px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.brand-mark {
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.brand-mark-inner {
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+}
+
+.brand-name {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.left-panel h1 {
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-top: 40px;
+}
+
+.left-panel h1 em {
+    font-style: italic;
+    color: var(--muted);
+}
+
+.left-description {
+    margin-top: 28px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 240px;
+}
+
+.side-meta {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: var(--primary);
+    letter-spacing: 0.08em;
+    line-height: 2;
+}
+
+/* ─── RIGHT PANEL ─── */
+.right-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 64px 72px 64px 80px;
+}
+
+/* ─── TABS ─── */
+.tab-switch {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 40px;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    padding: 0;
+    transition: all 0.2s;
+}
+
+.tab-btn.active {
+    font-size: 40px;
+    font-weight: 400;
+    color: var(--text);
+    letter-spacing: -0.02em;
+}
+
+.tab-btn.inactive {
+    font-size: 22px;
+    color: var(--muted);
+    margin-left: 28px;
+}
+
+.tab-btn.inactive:hover { color: var(--text); }
+
+.tab-divider {
+    width: 2px;
+    height: 28px;
+    background: var(--border);
+    margin: 0 20px;
+    align-self: center;
+}
+
+/* ─── FORM PANELS ─── */
+.form-panel        { display: none; }
+.form-panel.active { display: block; }
+
+/* ─── ALERT MESSAGES ─── */
+.alert {
+    padding: 12px 16px;
+    margin-bottom: 24px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    border: 1px solid var(--border);
+}
+
+.alert-error {
+    border-left: 3px solid #ef4444;
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.05);
+}
+
+.alert-success {
+    border-left: 3px solid var(--accent);
+    color: #86efac;
+    background: rgba(34, 197, 94, 0.05);
+}
+
+/* ─── FIELDS ─── */
+.field {
+    margin-bottom: 24px;
+}
+
+.field label {
+    display: block;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.field input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 16px;
+    font-family: 'Georgia', serif;
+    padding: 10px 0;
+    outline: none;
+    transition: border-color 0.15s;
+    border-radius: 0;
+}
+
+.field input::placeholder { color: var(--primary); }
+.field input:focus         { border-bottom-color: var(--text); }
+
+/* ─── BUTTON ─── */
+.submit-btn {
+    margin-top: 36px;
+    width: 100%;
+    padding: 14px 0;
+    background: var(--accent);
+    border: none;
+    color: #fff;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 0;
+    transition: background 0.15s;
+}
+
+.submit-btn:hover { background: var(--accent-hover); }
+
+/* ─── WELCOME PAGE ─── */
+.welcome-wrap {
+    border: 1px solid var(--border);
+    padding: 48px 56px;
+    max-width: 560px;
+    width: 90%;
+}
+
+.status-label {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+
+.welcome-wrap h1 {
+    font-size: 42px;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 12px;
+}
+
+.welcome-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 32px;
+}
+
+.user-badge {
+    display: inline-block;
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 40px;
+    letter-spacing: 0.05em;
+}
+
+.user-badge span { color: var(--text); }
+
+.logout-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 10px 24px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    cursor: pointer;
+    letter-spacing: 0.06em;
+    transition: all 0.15s;
+}
+
+.logout-btn:hover { border-color: var(--text); color: var(--text); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 780px) {
+    .page-wrap { flex-direction: column; }
+
+    .left-panel {
+        flex: 0 0 auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 40px 32px 32px;
+    }
+
+    .left-panel h1    { font-size: 36px; margin-top: 24px; }
+    .left-description { display: none; }
+    .right-panel      { padding: 40px 32px; }
+    .tab-btn.active   { font-size: 32px; }
+    .tab-btn.inactive { font-size: 18px; }
+}
